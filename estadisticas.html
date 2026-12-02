@@ -16,8 +16,7 @@
   <main id="main-content" class="container">
     <section class="intro">
       <h1>Estadísticas</h1>
-      <p>Ventas, precios y disponibilidad de los coches. Las visualizaciones están pendientes de conectar con la base de
-        datos.</p>
+      <p>Ventas, precios y disponibilidad de los coches.</p>
     </section>
 
     <div class="filtro">
@@ -46,25 +45,19 @@
       <section class="chart-card" aria-labelledby="chart-1-title">
         <h2 id="chart-1-title">Ventas por mes</h2>
         <p class="chart-card__description">Número de coches vendidos cada mes para la marca seleccionada.</p>
-        <div id="ventas-por-mes" class="chart-container">
-          <p class="chart-placeholder">Gráfico pendiente</p>
-        </div>
+        <div id="ventas-por-mes" class="chart-container"></div>
       </section>
 
       <section class="chart-card" aria-labelledby="chart-2-title">
         <h2 id="chart-2-title">Precio medio por marca</h2>
         <p class="chart-card__description">Precio anunciado medio en euros para cada marca.</p>
-        <div id="precio-por-marca" class="chart-container">
-          <p class="chart-placeholder">Gráfico pendiente</p>
-        </div>
+        <div id="precio-por-marca" class="chart-container"></div>
       </section>
 
       <section class="chart-card chart-card--wide" aria-labelledby="chart-3-title">
         <h2 id="chart-3-title">Disponibilidad del catálogo</h2>
         <p class="chart-card__description">Número de coches disponibles y vendidos.</p>
-        <div id="disponibilidad" class="chart-container">
-          <p class="chart-placeholder">Gráfico pendiente</p>
-        </div>
+        <div id="disponibilidad" class="chart-container"></div>
       </section>
       
       <section class="chart-card" aria-labelledby="chart-4-title">
@@ -79,15 +72,22 @@
         <div id="rangos-precio" class="chart-container"></div>
       </section>
 
+      <section class="chart-card" aria-labelledby="chart-6-title">
+        <h2 id="chart-6-title">Tipo de cambio del euro (API externa)</h2>
+        <p class="chart-card__description">
+          Equivalencia actual de 1 € en otras divisas para compradores internacionales.
+        </p>
+        <div id="cambio-divisas" class="chart-container"></div>
+      </section>
     </div>
   </main>
 
   <div id="pie"></div>
 
   <!-- Conectar los tres gráficos con Highcharts y su módulo de accesibilidad. -->
-  <script src="https://code.highcharts.com/highcharts.js"></script>
-  <script src="https://code.highcharts.com/modules/accessibility.js"></script>
-  <script src="https://code.highcharts.com/modules/exporting.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/highcharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/accessibility.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/exporting.js"></script>
   <script src="js/componentes.js"></script>
   <script src="js/estadisticas.js"></script>
 </body>

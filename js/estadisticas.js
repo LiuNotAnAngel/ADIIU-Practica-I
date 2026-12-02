@@ -113,6 +113,41 @@ async function dibujarRangosPrecio() {
   });
 }
 
+// 6. API externa: tipo de cambio de 1 EUR en otras divisas (Frankfurter)
+async function dibujarCambioDivisas() {
+  const url = 'https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,CAD,AUD';
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+  const datos = await respuesta.json();
+
+  const divisas = Object.keys(datos.rates);
+  const valores = Object.values(datos.rates);
+
+  Highcharts.chart('cambio-divisas', {
+    chart: { type: 'column' },
+    title: { text: 'Valor de 1 € en divisas internacionales' },
+    subtitle: { text: 'Cotización oficial del ' + datos.date },
+    xAxis: {
+      categories: divisas,
+      title: { text: 'Divisa' }
+    },
+    yAxis: {
+      title: { text: 'Equivalencia por 1 €' },
+      min: 0
+    },
+    legend: { enabled: false },
+    plotOptions: {
+      column: {
+        dataLabels: { enabled: true }
+      }
+    },
+    series: [{
+      name: 'Cambio (1 EUR)',
+      data: valores
+    }]
+  });
+}
+
 
 
 // Indicadores principales
@@ -153,5 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
   dibujarDisponiblesPorAno().catch(e => console.error('Por año:', e.message));
   dibujarRangosPrecio().catch(e => console.error('Rangos:', e.message));
   cargarResumen().catch(e => console.error('Resumen:', e.message));
+  dibujarCambioDivisas().catch(e => console.error('Divisas:', e.message));
 });
 
