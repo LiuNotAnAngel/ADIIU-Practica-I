@@ -109,6 +109,17 @@ La base `COCHES_PROYECTO` tiene tres tablas InnoDB. Un coche puede estar anuncia
 - Cada gráfico tiene un encabezado asociado mediante `aria-labelledby` y una descripción visible. El módulo de accesibilidad de Highcharts permite recorrer los datos con el teclado. El gráfico de disponibilidad combina la paleta Okabe–Ito con etiquetas de texto y recuentos.
 - El panel muestra los gráficos en una columna en pantallas estrechas. A partir de 800 píxeles los distribuye en dos columnas y el gráfico de disponibilidad ocupa todo el ancho.
 
+## Uso de IA
+
+Durante el desarrollo se ha utilizado inteligencia artificial como apoyo en las siguientes tareas:
+
+- **Corrección de código:** detección y corrección de errores en HTML, JavaScript y PHP.
+- **Estilos CSS:** elaboración de la mayor parte de la hoja de estilos.
+- **Documentación:** redacción de este README.
+- **Uso avanzado de Highcharts:** configuración de opciones avanzadas, como el módulo de accesibilidad.
+- **Datos e imágenes:** inserción de datos simulados en la base de datos y selección de las imágenes de referencia de los coches.
+- **API externa:** integración de la API de tipo de cambio de moneda (Frankfurter).
+
 ## Vídeo de demostración
 
 **Pendiente de incorporar a la entrega.** 
