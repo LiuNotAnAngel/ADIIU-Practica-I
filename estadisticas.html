@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
@@ -45,6 +45,7 @@
       <section class="chart-card" aria-labelledby="chart-1-title">
         <h2 id="chart-1-title">Ventas por mes</h2>
         <p class="chart-card__description">Número de coches vendidos cada mes para la marca seleccionada.</p>
+        <p id="aviso-ventas" role="status"></p>
         <div id="ventas-por-mes" class="chart-container"></div>
       </section>
 
@@ -84,7 +85,7 @@
 
   <div id="pie"></div>
 
-  <!-- Conectar los tres gráficos con Highcharts y su módulo de accesibilidad. -->
+  <!-- Conectar los gráficos con Highcharts y su módulo de accesibilidad. -->
   <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/highcharts.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/accessibility.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/exporting.js"></script>

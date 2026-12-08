@@ -1,9 +1,11 @@
 const API = 'api/estadisticas.php';
 // Paleta Okabe-Ito: distinguible con los tipos de daltonismo más comunes
-Highcharts.setOptions({
-  colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7',
-           '#56B4E9', '#D55E00', '#F0E442', '#000000']
-});
+if (typeof Highcharts !== 'undefined') {
+  Highcharts.setOptions({
+    colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7',
+             '#56B4E9', '#D55E00', '#F0E442', '#000000']
+  });
+}
 
 // Para llamar al endpoint
 async function obtenerDatos(tipo, marca) {
@@ -18,10 +20,31 @@ async function obtenerDatos(tipo, marca) {
 
 
 // 1. Ventas por mes (columnas), filtrado por marca
-async function dibujarVentasPorMes(marca) {
-  const datos = await obtenerDatos('ventas_mes', marca);
+let graficoVentas;
+const avisoVentas = document.getElementById('aviso-ventas');
+const selectorVentas = document.getElementById('selector-marca');
 
-  Highcharts.chart('ventas-por-mes', {
+async function dibujarVentasPorMes(marca) {
+  if (graficoVentas) {
+    graficoVentas.destroy();
+    graficoVentas = null;
+  }
+  avisoVentas.textContent = '';
+  let datos;
+  try {
+    datos = await obtenerDatos('ventas_mes', marca);
+  } catch {
+    if (selectorVentas.value === marca) {
+      avisoVentas.textContent = 'No se han podido consultar las ventas de ' + marca + '.';
+    }
+    return;
+  }
+  if (selectorVentas.value !== marca) return;
+  if (datos.length === 0) {
+    avisoVentas.textContent = 'Todavía no hay ventas registradas para ' + marca + '.';
+    return;
+  }
+  graficoVentas = Highcharts.chart('ventas-por-mes', {
     chart: { type: 'column' },
     title: { text: 'Ventas de ' + marca + ' por mes' },
     xAxis: { categories: datos.map(d => d.mes), title: { text: 'Mes' } },
@@ -90,7 +113,7 @@ async function dibujarDisponiblesPorAno() {
 // 5. Coches disponibles por rango de precio (columnas)
 async function dibujarRangosPrecio() {
   const datos = await obtenerDatos('precios_disponibles');
-  const rangos = ['< 10.000 €', '10.000–15.000 €', '15.000–20.000 €', '20.000–25.000 €', '> 25.000 €'];
+  const rangos = ['< 10.000 €', '10.000–15.000 €', '15.000–20.000 €', '20.000–25.000 €', '25.000 € o más'];
   const cuenta = [0, 0, 0, 0, 0];
 
   for (const fila of datos) {
@@ -162,32 +185,47 @@ async function cargarResumen() {
 // Selector de marca
 async function cargarSelectorMarcas() {
   const marcas = await obtenerDatos('marcas');
-  const selector = document.getElementById('selector-marca');
+
 
   for (const fila of marcas) {
     const opcion = document.createElement('option');
     opcion.setAttribute('value', fila.marca);
     opcion.textContent = fila.marca;
-    selector.appendChild(opcion);
+    selectorVentas.appendChild(opcion);
   }
 
 
-  selector.addEventListener('change', () => dibujarVentasPorMes(selector.value));
-
-  if (marcas.length) {
-    selector.value = marcas[0].marca;
-    dibujarVentasPorMes(marcas[0].marca);
+  if (marcas.length === 0) {
+    avisoVentas.textContent = 'No hay marcas registradas.';
+    return;
   }
+  function mostrarVentasSeleccionadas() {
+    dibujarVentasPorMes(selectorVentas.value).catch(() => {
+      avisoVentas.textContent = 'No se ha podido mostrar el gráfico de ventas.';
+    });
+  }
+  selectorVentas.addEventListener('change', mostrarVentasSeleccionadas);
+  mostrarVentasSeleccionadas();
+}
+
+function mostrarAviso(id, mensaje) {
+  document.getElementById(id).textContent = mensaje;
 }
 
 // Arranque
 document.addEventListener('DOMContentLoaded', () => {
-  cargarSelectorMarcas().catch(e => console.error('Selector:', e.message));
-  dibujarPrecioPorMarca().catch(e => console.error('Precio:', e.message));
-  dibujarDisponibilidad().catch(e => console.error('Disponibilidad:', e.message));
-  dibujarDisponiblesPorAno().catch(e => console.error('Por año:', e.message));
-  dibujarRangosPrecio().catch(e => console.error('Rangos:', e.message));
-  cargarResumen().catch(e => console.error('Resumen:', e.message));
-  dibujarCambioDivisas().catch(e => console.error('Divisas:', e.message));
+  cargarSelectorMarcas().catch(() => {
+    avisoVentas.textContent = 'No se han podido cargar las marcas para consultar las ventas.';
+  });
+  dibujarPrecioPorMarca().catch(() => mostrarAviso('precio-por-marca', 'No se ha podido mostrar el precio medio por marca.'));
+  dibujarDisponibilidad().catch(() => mostrarAviso('disponibilidad', 'No se ha podido mostrar la disponibilidad del catálogo.'));
+  dibujarDisponiblesPorAno().catch(() => mostrarAviso('disponibles-ano', 'No se han podido mostrar los coches disponibles por año.'));
+  dibujarRangosPrecio().catch(() => mostrarAviso('rangos-precio', 'No se han podido mostrar los coches por presupuesto.'));
+  dibujarCambioDivisas().catch(() => mostrarAviso('cambio-divisas', 'No se han podido mostrar los tipos de cambio. Vuelve a intentarlo más tarde.'));
+  cargarResumen().catch(() => {
+    for (const indicador of document.querySelectorAll('.stat-value')) {
+      indicador.textContent = 'Sin datos';
+    }
+  });
 });
 
