@@ -41,6 +41,22 @@ function crearFicha(coche) {
   return elemento;
 }
 
+function actualizarMarcas(coches) {
+  const marcas = [];
+  for (const coche of coches) {
+    if (!marcas.includes(coche.marca)) marcas.push(coche.marca);
+  }
+
+  // La primera opción permite volver a ver el catálogo completo.
+  selectorMarca.options.length = 1;
+  for (const marca of marcas.sort()) {
+    const opcion = document.createElement('option');
+    opcion.value = marca;
+    opcion.textContent = marca;
+    selectorMarca.appendChild(opcion);
+  }
+}
+
 async function cargarCoches() {
   ultimaConsulta = ultimaConsulta + 1;
   const consulta = ultimaConsulta;
@@ -53,6 +69,7 @@ async function cargarCoches() {
 
     // Si el usuario ha vuelto a cambiar la marca, esperamos la consulta más reciente.
     if (consulta !== ultimaConsulta) return;
+    if (selectorMarca.value === '') actualizarMarcas(coches);
     for (const coche of coches) {
       lista.appendChild(crearFicha(coche));
     }
