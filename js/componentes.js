@@ -26,8 +26,8 @@ async function cargarCabecera() {
   const pagina = document.body.getAttribute('id') + '.html';
   const enlace = document.querySelector('#menu a[href="' + pagina + '"]');
   if (enlace) {
-    enlace.setAttribute('class', 'actual');
-    enlace.setAttribute('aria-label', enlace.textContent + ', página actual');
+    enlace.classList.add('actual');
+    enlace.setAttribute('aria-current', 'page');
   }
 }
 
