@@ -18,7 +18,7 @@ Aplicación web de un concesionario ficticio de vehículos de segunda mano. Un c
 | [Productos](productos.html) | Fichas de coches disponibles con fotografía de referencia, matrícula, año, kilometraje, combustible, cambio y precio. El selector filtra las fichas por marca. |
 | [Estadísticas](estadisticas.html) | Tres indicadores de inventario y seis gráficos interactivos. Cinco consultan la base de datos del concesionario y el sexto muestra el valor de un euro en cinco divisas. |
 
-## Ejecución con XAMPP
+## Requisitos e instrucciones de ejecución
 
 Se necesita XAMPP con **Apache**, **PHP** con la extensión `mysqli` y **MySQL/MariaDB**. El navegador necesita acceso a Internet para cargar Highcharts y consultar Frankfurter.
 
