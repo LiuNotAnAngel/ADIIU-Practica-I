@@ -15,7 +15,7 @@ Aplicación web de un concesionario ficticio de vehículos de segunda mano. Un c
 | Página | Qué se puede consultar |
 | --- | --- |
 | [Inicio](index.html) | Presentación del concesionario y acceso al catálogo. |
-| [Productos](productos.html) | Fichas de coches disponibles con fotografía de referencia, matrícula, año, kilometraje, combustible, cambio y precio. El selector filtra las fichas por marca. |
+| [Productos](productos.html) | Fichas de coches disponibles con fotografía de referencia, matrícula, año, kilometraje, combustible, cambio y precio. El selector se llena con las marcas de los coches disponibles y se actualiza al volver a cargar el catálogo. |
 | [Estadísticas](estadisticas.html) | Tres indicadores de inventario y seis gráficos interactivos. Cinco consultan la base de datos del concesionario y el sexto muestra el valor de un euro en cinco divisas. |
 
 ## Requisitos e instrucciones de ejecución
@@ -33,9 +33,10 @@ La configuración incluida utiliza una conexión local con el usuario `root` y c
 
 | Prueba con los datos de ejemplo | Resultado esperado |
 | --- | --- |
-| Abre **Productos** y cambia de «Todas las marcas» a «Toyota». | El catálogo pasa de 36 vehículos disponibles a 3 fichas de Toyota. |
+| Abre **Productos** y cambia de «Todas las marcas» a «Toyota». | El selector ofrece 17 marcas. Al elegir Toyota, el catálogo pasa de 36 vehículos disponibles a 3 fichas. |
 | Abre **Estadísticas**. | Los indicadores muestran **92 coches anunciados**, **36 disponibles** y **56 vendidos**. |
 | En **Estadísticas**, selecciona «Toyota» y consulta julio de 2026. | El gráfico «Ventas por mes» muestra **2 ventas** en `2026-07`. Los indicadores siguen mostrando el inventario completo. |
+| En **Estadísticas**, cambia de Toyota a Cupra o Tesla. | Aparece un aviso de que la marca elegida todavía no registra ventas. Al volver a Toyota se recupera su gráfico. |
 
 ## Tecnologías
 
@@ -45,7 +46,7 @@ La configuración incluida utiliza una conexión local con el usuario `root` y c
 | JavaScript y Fetch API | El navegador carga los componentes HTML compartidos, solicita los datos en JSON y actualiza las fichas o los gráficos al cambiar de marca. |
 | PHP, `mysqli` y MySQL/MariaDB | Los dos archivos PHP consultan la base de datos. Las consultas que reciben una marca la enlazan como parámetro mediante `bind_param()` y devuelven el resultado con `json_encode()`. |
 | Highcharts 12.4.0 | Dibuja los seis gráficos. La biblioteca y sus módulos de accesibilidad y exportación se cargan desde jsDelivr. |
-| Frankfurter | Proporciona los últimos tipos de cambio publicados. El gráfico muestra la fecha de los datos y la equivalencia de 1 € en USD, GBP, CHF, CAD y AUD. [Consulta que utiliza la aplicación](https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,CAD,AUD) |
+| Frankfurter | Al abrir o recargar Estadísticas se consultan los últimos tipos publicados por Frankfurter, que se actualizan los días hábiles. El gráfico muestra la fecha de los datos y la equivalencia de 1 € en USD, GBP, CHF, CAD y AUD. [Consulta que utiliza la aplicación](https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,CAD,AUD) |
 
 ## Cómo se construye el panel de estadísticas
 
@@ -61,8 +62,10 @@ El filtro de ventas permite seguir un dato desde la base hasta el gráfico. Por 
 | Precio medio por marca | Media de `coches.precio_anunciado` de todos los anuncios de cada marca, incluidos los vendidos. |
 | Disponibilidad del catálogo | Recuento de anuncios según su `estado_anuncio`, disponible o vendido. |
 | Coches por año | Número de vehículos disponibles agrupados por `ano_matriculacion`. |
-| Coches por presupuesto | PHP devuelve los precios anunciados de los vehículos disponibles y JavaScript los reparte en cinco tramos. |
+| Coches por presupuesto | PHP devuelve los precios anunciados de los vehículos disponibles y JavaScript los reparte en cinco tramos. El último incluye los coches de **25.000 € o más**. |
 | Tipo de cambio del euro | El navegador consulta Frankfurter directamente. Cada columna indica cuántas unidades de esa divisa equivalen a 1 €. |
+
+Si falla una consulta, la tarjeta afectada muestra un aviso. Por ejemplo, si Frankfurter no responde, los otros cinco gráficos pueden seguir mostrando los datos del concesionario. Si falla la consulta de los indicadores, estos muestran «Sin datos».
 
 ## Estructura del código
 
@@ -102,7 +105,7 @@ La base `COCHES_PROYECTO` tiene tres tablas InnoDB. Un coche puede estar anuncia
 
 ## Accesibilidad y diseño adaptable
 
-- Las tres páginas ofrecen el enlace **«Saltar al contenido»**, visible al recibir el foco del teclado. Los selectores de marca tienen una etiqueta asociada y las fotos del catálogo incluyen la marca y el modelo en su texto alternativo.
+- Las tres páginas declaran el español con `lang="es"` y ofrecen el enlace **«Saltar al contenido»**, visible al recibir el foco del teclado. Los selectores de marca tienen una etiqueta asociada y las fotos del catálogo incluyen la marca y el modelo en su texto alternativo.
 - Cada gráfico tiene un encabezado asociado mediante `aria-labelledby` y una descripción visible. El módulo de accesibilidad de Highcharts permite recorrer los datos con el teclado. El gráfico de disponibilidad combina la paleta Okabe–Ito con etiquetas de texto y recuentos.
 - El panel muestra los gráficos en una columna en pantallas estrechas. A partir de 800 píxeles los distribuye en dos columnas y el gráfico de disponibilidad ocupa todo el ancho.
 
