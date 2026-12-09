@@ -122,6 +122,15 @@ Durante el desarrollo se ha utilizado inteligencia artificial como apoyo en las 
 
 ## Vídeo de demostración
 
-**Pendiente de incorporar a la entrega.** 
+[Ver la demostración de Coches de ocasión en YouTube](https://youtu.be/3N16cX7R_mY)
 
 Las fotografías del catálogo son imágenes de referencia. Se puede consultar la autoría y la licencia de cada una en los [créditos de las fotografías](img/coches/creditos.html).
+
+## Annex – Team work
+
+### Contributions
+
+Trabajamos juntos en la estructura de las páginas, los componentes compartidos, el diseño adaptable, el catálogo con su filtro por marca y el diseño de la base de datos. Además, cada uno se encargó de las siguientes tareas:
+
+- **Jiasheng Liu** desarrolló los gráficos de estadísticas basados en la base de datos y añadió los registros SQL necesarios para mostrar las ventas, los precios y la disponibilidad de los coches.
+- **Carlos Rey Gallego** integró la API externa de Frankfurter para mostrar el tipo de cambio del euro en el panel y redactó el README del proyecto.
