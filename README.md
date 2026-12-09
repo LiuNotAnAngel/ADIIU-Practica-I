@@ -111,14 +111,18 @@ La base `COCHES_PROYECTO` tiene tres tablas InnoDB. Un coche puede estar anuncia
 
 ## Uso de IA
 
-Durante el desarrollo se ha utilizado inteligencia artificial como apoyo en las siguientes tareas:
+La única herramienta de IA utilizada ha sido **Claude Opus 5.5 (Anthropic)**, a través de la extensión Claude Code para Visual Studio Code. La siguiente tabla indica para qué se usó y en qué parte del trabajo. Los commits en los que intervino la IA llevan el prefijo «(IA)» en el historial del repositorio.
 
-- **Corrección de código:** detección y corrección de errores en HTML, JavaScript y PHP.
-- **Estilos CSS:** elaboración de la mayor parte de la hoja de estilos.
-- **Documentación:** redacción de este README.
-- **Uso avanzado de Highcharts:** configuración de opciones avanzadas, como el módulo de accesibilidad.
-- **Datos e imágenes:** inserción de datos simulados en la base de datos y selección de las imágenes de referencia de los coches.
-- **API externa:** integración de la API de tipo de cambio de moneda (Frankfurter).
+| Finalidad | Qué hizo la IA | Sección o archivos |
+| --- | --- | --- |
+| Boceto inicial del diseño | Generó una plantilla de ejemplo para visualizar cómo podía quedar la web y tomarla como inspiración. La plantilla se eliminó y las páginas definitivas siguen un estilo parecido, pero no idéntico. | Commit «Plantilla inicial generada por IA» (archivos eliminados después) |
+| Estilos CSS | Completó valores de la hoja de estilos, como tamaños, espaciados y colores. El diseño adaptable (*mobile first*, puntos de corte y uso de Flexbox y Grid) se hizo siguiendo las diapositivas de la asignatura. | `css/estilos.css` |
+| Paleta accesible | Propuso la paleta Okabe–Ito para que el gráfico de disponibilidad se distinga con daltonismo. | `js/estadisticas.js` |
+| Depuración y revisión de código | Ayudó a detectar y corregir errores en código escrito por el grupo. | Archivos HTML, `js/` y `api/` |
+| Opciones avanzadas de Highcharts | Explicó y ayudó a configurar opciones avanzadas, como el módulo de accesibilidad. | `js/estadisticas.js`, `estadisticas.html` |
+| Integración de la API externa | Ayudó a integrar la consulta a Frankfurter y el gráfico de tipos de cambio. | `js/estadisticas.js` |
+| Datos de ejemplo e imágenes | Generó los registros simulados de coches, clientes y ventas, y ayudó a seleccionar las fotografías de referencia. | `bd/bdproyecto.sql`, `img/coches/` |
+| Documentación | Apoyo en la redacción de este README: estructura, tono y gramática. | `README.md` |
 
 ## Vídeo de demostración
 
