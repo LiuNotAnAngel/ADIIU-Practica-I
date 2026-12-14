@@ -22,10 +22,10 @@ Aplicación web de un concesionario ficticio de vehículos de segunda mano. Un c
 
 Se necesita XAMPP con **Apache**, **PHP** con la extensión `mysqli` y **MySQL/MariaDB**. El navegador necesita acceso a Internet para cargar Highcharts y consultar Frankfurter.
 
-1. Descomprime o copia el proyecto en `C:\xampp\htdocs\coches-ocasion\`. Comprueba que el fichero de inicio queda en `C:\xampp\htdocs\coches-ocasion\index.html`.
+1. Descomprime o copia el proyecto en `C:\xampp\htdocs\ADIIU-Practica-I\`. Comprueba que el fichero de inicio queda en `C:\xampp\htdocs\ADIIU-Practica-I\index.html`.
 2. En el panel de XAMPP, pulsa **Start** junto a **Apache** y **MySQL**.
 3. Abre [phpMyAdmin](http://localhost/phpmyadmin/) y, desde la pantalla principal del servidor, selecciona **Importar**. Elige [bd/bdproyecto.sql](bd/bdproyecto.sql) y pulsa **Importar**. El script crea la base `COCHES_PROYECTO`, sus tres tablas y los registros de ejemplo. **Si ya existe una base con ese nombre, el script la borra y la vuelve a crear.** Expórtala primero si quieres conservar sus datos.
-4. Abre [Coches de ocasión en localhost](http://localhost/coches-ocasion/). Esta dirección sirve el proyecto a través de Apache, que ejecuta los archivos PHP. Si cambiaste el nombre de la carpeta o el puerto de Apache, ajusta la URL.
+4. Abre [Coches de ocasión en localhost](http://localhost/ADIIU-Practica-I/). Esta dirección sirve el proyecto a través de Apache, que ejecuta los archivos PHP. Si cambiaste el nombre de la carpeta o el puerto de Apache, ajusta la URL.
 
 La configuración incluida utiliza una conexión local con el usuario `root` y contraseña vacía. Si tu instalación utiliza otras credenciales, actualiza la llamada a `new mysqli(...)` en [el catálogo](api/coches.php) y en [las estadísticas](api/estadisticas.php).
 
@@ -52,7 +52,7 @@ La configuración incluida utiliza una conexión local con el usuario `root` y c
 
 El filtro de ventas permite seguir un dato desde la base hasta el gráfico. Por ejemplo, al seleccionar **Toyota** ocurre lo siguiente.
 
-1. `js/estadisticas.js` detecta el cambio de marca y hace una petición con `fetch()`. Se puede abrir [la misma consulta en localhost](http://localhost/coches-ocasion/api/estadisticas.php?tipo=ventas_mes&marca=Toyota) para ver los datos que recibe el navegador.
+1. `js/estadisticas.js` detecta el cambio de marca y hace una petición con `fetch()`. Se puede abrir [la misma consulta en localhost](http://localhost/ADIIU-Practica-I/api/estadisticas.php?tipo=ventas_mes&marca=Toyota) para ver los datos que recibe el navegador.
 2. `api/estadisticas.php` recibe `tipo=ventas_mes` y `marca=Toyota`. Une `ventas` y `coches` por `id_coche`, aplica el filtro de marca mediante una consulta preparada y cuenta las ventas por año y mes.
 3. PHP devuelve un array JSON con los campos `mes` y `total`. JavaScript lee la respuesta con `respuesta.json()` y pasa los meses y sus recuentos a Highcharts. Cada columna representa las ventas de ese mes y la página permanece abierta durante el cambio.
 
@@ -70,7 +70,7 @@ Si falla una consulta, la tarjeta afectada muestra un aviso. Por ejemplo, si Fra
 ## Estructura del código
 
 ```text
-coches-ocasion/
+ADIIU-Practica-I/
 ├── index.html               Página de inicio
 ├── productos.html           Catálogo y selector de marca
 ├── estadisticas.html        Indicadores, filtro de ventas y seis gráficos

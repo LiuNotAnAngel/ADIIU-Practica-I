@@ -19,9 +19,11 @@
       <p>Ventas, precios y disponibilidad de los coches.</p>
     </section>
 
-    <div class="filtro">
-      <label for="selector-marca">Marca:</label>
-      <select id="selector-marca"></select>
+    <div class="form">
+      <div class="form-field">
+        <label for="selector-marca">Marca</label>
+        <select id="selector-marca" class="form-control"></select>
+      </div>
     </div>
 
 
@@ -49,18 +51,18 @@
         <div id="ventas-por-mes" class="chart-container"></div>
       </section>
 
-      <section class="chart-card" aria-labelledby="chart-2-title">
+      <section class="chart-card" aria-labelledby="chart-3-title">
+        <h2 id="chart-3-title">Disponibilidad del catálogo</h2>
+        <p class="chart-card__description">Número de coches disponibles y vendidos.</p>
+        <div id="disponibilidad" class="chart-container"></div>
+      </section>
+
+      <section class="chart-card chart-card--wide" aria-labelledby="chart-2-title">
         <h2 id="chart-2-title">Precio medio por marca</h2>
         <p class="chart-card__description">Precio anunciado medio en euros para cada marca.</p>
         <div id="precio-por-marca" class="chart-container"></div>
       </section>
 
-      <section class="chart-card chart-card--wide" aria-labelledby="chart-3-title">
-        <h2 id="chart-3-title">Disponibilidad del catálogo</h2>
-        <p class="chart-card__description">Número de coches disponibles y vendidos.</p>
-        <div id="disponibilidad" class="chart-container"></div>
-      </section>
-      
       <section class="chart-card" aria-labelledby="chart-4-title">
         <h2 id="chart-4-title">Coches por año</h2>
         <p class="chart-card__description">Número de coches disponibles según su año de matriculación.</p>
@@ -73,7 +75,7 @@
         <div id="rangos-precio" class="chart-container"></div>
       </section>
 
-      <section class="chart-card" aria-labelledby="chart-6-title">
+      <section class="chart-card chart-card--wide" aria-labelledby="chart-6-title">
         <h2 id="chart-6-title">Tipo de cambio del euro (API externa)</h2>
         <p class="chart-card__description">
           Equivalencia actual de 1 € en otras divisas para compradores internacionales.

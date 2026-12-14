@@ -3,7 +3,7 @@ const API = 'api/estadisticas.php';
 if (typeof Highcharts !== 'undefined') {
   Highcharts.setOptions({
     colors: ['#0072B2', '#E69F00', '#009E73', '#CC79A7',
-             '#56B4E9', '#D55E00', '#F0E442', '#000000']
+      '#56B4E9', '#D55E00', '#F0E442', '#000000']
   });
 }
 
@@ -59,7 +59,10 @@ async function dibujarPrecioPorMarca() {
   const datos = await obtenerDatos('precio_marca')
 
   Highcharts.chart('precio-por-marca', {
-    chart: { type: 'bar' },
+    chart: {
+      type: 'bar', // 26 px por marca + espacio para título y eje; así caben todas las etiquetas
+      height: datos.length * 26 + 120
+    },
     title: { text: 'Precio medio anunciado por marca' },
     xAxis: { categories: datos.map(d => d.marca) },
     yAxis: { title: { text: 'Euros' }, min: 0 },
@@ -113,7 +116,7 @@ async function dibujarDisponiblesPorAno() {
 // 5. Coches disponibles por rango de precio (columnas)
 async function dibujarRangosPrecio() {
   const datos = await obtenerDatos('precios_disponibles');
-  const rangos = ['< 10.000 €', '10.000–15.000 €', '15.000–20.000 €', '20.000–25.000 €', '25.000 € o más'];
+  const rangos = ['< 10k €', '10k–15k €', '15k–20k €', '20k–25k €', '≥ 25k €'];
   const cuenta = [0, 0, 0, 0, 0];
 
   for (const fila of datos) {
@@ -128,7 +131,7 @@ async function dibujarRangosPrecio() {
   Highcharts.chart('rangos-precio', {
     chart: { type: 'column' },
     title: { text: 'Coches disponibles por presupuesto' },
-    xAxis: { categories: rangos, title: { text: 'Precio' } },
+    xAxis: { categories: rangos, title: { text: 'Precio (k € = miles de euros)' } },
     yAxis: { title: { text: 'Coches' }, allowDecimals: false, min: 0 },
     legend: { enabled: false },
     plotOptions: { column: { dataLabels: { enabled: true } } },
